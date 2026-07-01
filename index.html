@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=-, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="getInfo()">Get info</button>
+    <div id="show"></div>
+</body>
+<script>
+    const getInfo = async() => {
+        try {
+            // console.log('hello');
+            const url = 'https://jsonplaceholder.typicode.com/users'
+            const response = await fetch(url)
+            // console.log(response);
+            if(response.status === 404) {
+                show.innerHTML = 'No data returned'
+            }
+            const newResponse = await response.json()
+            console.log(newResponse);
+            for(let i=0; i<newResponse.length; i++) {
+                show.innerHTML += `<h5>${newResponse[i].name}</h5>`
+                show.innerHTML += `<h5>${newResponse[i].email}</h5>`
+                show.innerHTML += `<h5>${newResponse[i].name}</h5>`
+            }
+
+
+        }
+
+        catch (error) {
+            console.log(error);
+            if(error == 'TypeError: Failed to fetch') [
+                show.innerHTML = 'Please check your internet'
+            ]
+            
+        }
+        
+    }
+</script>
+</html>
